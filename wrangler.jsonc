@@ -12,7 +12,7 @@
     {
       "binding": "DB",
       "database_name": "perspecta-db",
-      "database_id": "database_id": "7226ecaa-376f-4852-97ea-5c98c3728b33",
+      "database_id":  "7226ecaa-376f-4852-97ea-5c98c3728b33",
       "migrations_dir": "migrations"
     }
   ],
