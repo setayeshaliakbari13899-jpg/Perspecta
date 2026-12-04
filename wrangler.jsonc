@@ -1,0 +1,30 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "perspecta-mini-app",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-21",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "perspecta-db",
+      "database_id": "PASTE_D1_DATABASE_ID_HERE",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "UPLOADS",
+      "bucket_name": "perspecta-uploads"
+    }
+  ],
+  "vars": {
+    "FREE_IMAGE_LIMIT": "15",
+    "MAX_UPLOAD_MB": "10",
+    "TELEGRAM_AUTH_MAX_AGE_SECONDS": "86400"
+  }
+}

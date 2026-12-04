@@ -1,0 +1,91 @@
+﻿<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پلتفرم جامع علم مناظر و مرایا</title>
+    <style>
+        body { font-family: 'Tahoma', sans-serif; background-color: #000; color: #00FF00; line-height: 1.6; margin: 0; padding: 20px; }
+        .container { max-width: 1000px; margin: 0 auto; border: 1px solid #00FF00; padding: 25px; border-radius: 15px; box-shadow: 0 0 20px #004400; }
+        
+        /* منوی اصلی */
+        nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; margin-bottom: 30px; border-bottom: 2px solid #00FF00; padding-bottom: 15px; }
+        nav a { color: #00FF00; text-decoration: none; font-weight: bold; padding: 8px 12px; border: 1px solid transparent; border-radius: 5px; }
+        nav a:hover { background: #004400; border: 1px solid #00FF00; }
+
+        header { text-align: center; margin-bottom: 40px; }
+        section { background: #0a0a0a; margin: 25px 0; padding: 20px; border-radius: 10px; border: 1px solid #003300; }
+        
+        .premium-tag { color: #f1c40f; font-size: 0.8em; border: 1px solid #f1c40f; padding: 2px 5px; border-radius: 4px; margin-right: 5px; }
+        .btn { background-color: #00FF00; color: #000; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        input, select { background: #000; border: 1px solid #00FF00; color: #00FF00; padding: 10px; border-radius: 5px; margin: 5px; }
+        
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        @media (max-width: 768px) { .grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#class">کلاس مجازی</a>
+        <a href="#exam">آزمون مجازی</a>
+        <a href="#staff">ورود کادر فنی/آموزشی</a>
+    </nav>
+
+    <header id="home">
+        <h1>هنرستان هوشمند: علم مناظر و مرایا</h1>
+        <p>تحلیل تخصصی پرسپکتیو و وانما ویژه پایه دهم [۱]</p>
+        <p style="color: #fff;">محدودیت آپلود رایگان: ۱۵ عدد عکس</p>
+    </header>
+
+    <!-- بخش ورود دانش‌آموز -->
+    <section>
+        <h3>ورود هنرجویان</h3>
+        <input type="text" placeholder="شماره تلفن همراه">
+        <input type="text" placeholder="کد تایید">
+        <button class="btn">ورود به پنل کاربری</button>
+    </section>
+
+    <div class="grid">
+        <!-- بخش کلاس مجازی -->
+        <section id="class">
+            <h3><span class="premium-tag">اشتراکی</span> کلاس مجازی مناظر</h3>
+            <p>در این بخش هنرجویان و معلمان با هم در ارتباط هستند [۳].</p>
+            <div style="border: 1px dashed #00FF00; padding: 10px; margin-bottom: 10px;">
+                <p>بارگذاری تکالیف برای معلم:</p>
+                <input type="file">
+                <button class="btn" style="padding: 5px 10px;">ارسال برای معلم</button>
+            </div>
+            <p><small>نمرات و بازخوردهای معلم مستقیماً در این پنل قابل مشاهده است.</small></p>
+        </section>
+
+        <!-- بخش آزمون مجازی -->
+        <section id="exam">
+            <h3><span class="premium-tag">اشتراکی</span> آزمون مجازی مناظر</h3>
+            <p>شرکت در امتحانات دوره‌ای و پایان ترم:</p>
+            <button class="btn" style="width: 100%; margin-bottom: 10px;">شروع آزمون تستی</button>
+            <button class="btn" style="width: 100%; background: #004400; color: #00FF00; border: 1px solid #00FF00;">شروع آزمون عملی (رسم فنی)</button>
+            <p><small>آزمون‌های عملی توسط هوش مصنوعی و معلم بررسی می‌شوند [۲].</small></p>
+        </section>
+    </div>
+
+    <!-- بخش ورود معلم و مسئولان -->
+    <section id="staff" style="border-color: #f1c40f;">
+        <h3 style="color: #f1c40f;">ورود کادر آموزشی و مسئولان هنرستان</h3>
+        <p>ویژه دبیران مناظر و مدیریت هنرستان:</p>
+        <select>
+            <option>انتخاب سمت...</option>
+            <option>دبیر مربوطه</option>
+            <option>مدیر/معاون هنرستان</option>
+            <option>ادمین سیستم</option>
+        </select>
+        <input type="password" placeholder="کد پرسنلی / کد مخصوص">
+        <button class="btn" style="background: #f1c40f;">ورود به پنل مدیریت</button>
+    </section>
+
+</div>
+
+</body>
+</html>
