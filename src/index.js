@@ -80,6 +80,38 @@ function cleanFileName(name) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === "/api/telegram-webhook" && request.method === "POST") {
+  const secret = request.headers.get("x-telegram-bot-api-secret-token");
+  if (!env.TELEGRAM_WEBHOOK_SECRET || secret !== env.TELEGRAM_WEBHOOK_SECRET) {
+    return new Response("Unauthorized", { status: 401 });
+  }
+
+  const update = await request.json();
+  const message = update.message;
+
+  if (message?.text?.trim().startsWith("/start")) {
+    await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        chat_id: message.chat.id,
+        text: "سلام! به پرسپکتا خوش اومدی 🌱\nبرای ورود به سامانه روی دکمه زیر بزن.",
+        reply_markup: {
+          inline_keyboard: [[
+            {
+              text: "ورود به پرسپکتا",
+              web_app: {
+                url: "https://perspecta.setayesh-aliakbari-13899.workers.dev"
+              }
+            }
+          ]]
+        }
+      })
+    });
+  }
+
+  return json({ ok: true });
+}
     if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: { "access-control-allow-origin": url.origin, "access-control-allow-headers": "authorization,content-type", "access-control-allow-methods": "GET,POST,OPTIONS" } });
 
