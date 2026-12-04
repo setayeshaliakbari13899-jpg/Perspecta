@@ -1,0 +1,6 @@
+2026-11-28T16:41:00.854Z	Initializing build environment...
+2026-11-28T16:41:21.159Z	Success: Finished initializing build environment
+2026-11-28T16:41:22.463Z	Cloning repository...
+2026-11-28T16:41:23.040Z	Fetching repository failed, retrying (attempt 2 of 3)
+2026-11-28T16:41:23.362Z	Fetching repository failed, retrying (attempt 3 of 3)
+2026-11-28T16:41:23.678Z	Failed: error occurred while fetching repository
